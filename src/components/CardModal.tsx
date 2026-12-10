@@ -20,6 +20,7 @@ export function CardModal({ card, lang, onClose }: CardModalProps) {
   const [detail, setDetail] = useState<TcgCardDetail | null>(null);
   const [loading, setLoading] = useState(false);
   const [imgAttempt, setImgAttempt] = useState(0);
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
 
   const t = UI_TEXT[lang].modal;
 
@@ -75,7 +76,7 @@ export function CardModal({ card, lang, onClose }: CardModalProps) {
       onClick={onClose}
     >
       <div
-        className="pixel-box bg-[#1B213D] w-full max-w-3xl max-h-[88dvh] flex flex-col overflow-hidden"
+        className="pixel-box bg-[#1B213D] w-full max-w-3xl max-h-[88dvh] flex flex-col overflow-hidden animate-modal-pop"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Window Title Bar */}
@@ -99,23 +100,57 @@ export function CardModal({ card, lang, onClose }: CardModalProps) {
 
         {/* Window Content */}
         <div className="overflow-y-auto retro-scroll p-4 sm:p-6 grid grid-cols-1 md:grid-cols-[260px_1fr] gap-5 items-start">
-          {/* Card Image */}
+          {/* Interactive 3D Holographic Card Image */}
           <div className="flex flex-col items-center">
             {imgCandidates[imgAttempt] ? (
-              <div className="p-2 bg-[#0F1326] border-2 border-[#090B16] shadow-[4px_4px_0_#090B16] transition-transform duration-200 hover:scale-[1.03]">
-                <img
-                  src={imgCandidates[imgAttempt]}
-                  alt={displayName}
-                  onError={() => setImgAttempt((prev) => prev + 1)}
-                  className="w-full max-w-[240px] rounded-lg block"
-                />
+              <div
+                onMouseMove={(e) => {
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  const px = (e.clientX - rect.left) / rect.width;
+                  const py = (e.clientY - rect.top) / rect.height;
+                  setTilt({
+                    rx: (0.5 - py) * 18,
+                    ry: (px - 0.5) * 20,
+                    gx: px * 100,
+                    gy: py * 100,
+                    active: true,
+                  });
+                }}
+                onMouseLeave={() =>
+                  setTilt({ rx: 0, ry: 0, gx: 50, gy: 50, active: false })
+                }
+                style={{
+                  transform: `perspective(850px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) scale(${tilt.active ? 1.04 : 1})`,
+                  transition: tilt.active
+                    ? "transform 0.06s linear"
+                    : "transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)",
+                }}
+                className="relative p-2 bg-[#0F1326] border-2 border-[#090B16] shadow-[6px_6px_0_#090B16] will-change-transform cursor-pointer select-none"
+              >
+                <div className="relative rounded-lg overflow-hidden">
+                  <img
+                    src={imgCandidates[imgAttempt]}
+                    alt={displayName}
+                    onError={() => setImgAttempt((prev) => prev + 1)}
+                    className="w-full max-w-[240px] rounded-lg block"
+                  />
+                  {/* Dynamic Holographic Glare Layer */}
+                  <div
+                    className="pointer-events-none absolute inset-0 rounded-lg transition-opacity duration-200"
+                    style={{
+                      opacity: tilt.active ? 0.55 : 0,
+                      background: `radial-gradient(circle at ${tilt.gx}% ${tilt.gy}%, rgba(255, 255, 255, 0.75) 0%, rgba(255, 203, 5, 0.32) 24%, rgba(56, 189, 248, 0.25) 48%, transparent 72%)`,
+                      mixBlendMode: "overlay",
+                    }}
+                  />
+                </div>
               </div>
             ) : (
               <div className="w-56 h-80 bg-[#0F1326] border-2 border-[#090B16] flex items-center justify-center font-pixel text-xs text-slate-400">
                 {t.noImage}
               </div>
             )}
-            <span className="mt-2 font-pixel text-[9px] text-[#38BDF8]">
+            <span className="mt-2.5 font-pixel text-[9px] text-[#38BDF8]">
               ID: {card.id.toUpperCase()}
             </span>
           </div>

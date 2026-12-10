@@ -80,6 +80,8 @@ export default function PokeOsApp() {
             lang={lang}
             onNavigate={handleSelectTab}
             onQuickSearch={handleSearchSubmit}
+            onSelectCard={handleSelectCard}
+            onLogoEasterEgg={() => playRetroBeep("success", soundEnabled)}
           />
         )}
 

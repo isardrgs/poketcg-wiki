@@ -81,8 +81,14 @@ export function RetroMonitor({
   const [shell, setShell] = useState<HardwareShell>("gameboy");
   const [clock, setClock] = useState("19:96");
   const [showHelp, setShowHelp] = useState(false);
+  const [booting, setBooting] = useState(true);
 
   const t = UI_TEXT[lang];
+
+  useEffect(() => {
+    const timer = setTimeout(() => setBooting(false), 900);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     setInputValue(searchQuery);
@@ -138,7 +144,7 @@ export function RetroMonitor({
         <div className="hidden md:flex items-center justify-between mb-2.5 px-1 shrink-0">
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#4ADE80] border border-[#090B16] shadow-[0_0_8px_#4ADE80]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#4ADE80] border border-[#090B16] animate-led-pulse" />
               <span className={`font-pixel text-[9px] tracking-wider ${currentShell.textColor}`}>
                 POWER
               </span>
@@ -171,9 +177,34 @@ export function RetroMonitor({
         {/* Inner CRT Screen Frame */}
         <div className="flex-1 min-h-0 flex flex-col relative bg-[#090B16] p-0.5 md:p-2 md:rounded-lg border-0 md:border-4 border-[#090B16] shadow-[inset_0_0_24px_rgba(0,0,0,0.9)]">
           {/* The Actual PokéOS Screen */}
-          <div className="flex-1 min-h-0 relative bg-[#13172B] flex flex-col overflow-hidden md:rounded border border-[#2D3561]">
+          <div className="flex-1 min-h-0 relative bg-[#13172B] flex flex-col overflow-hidden md:rounded border border-[#2D3561] animate-crt-on">
             {/* Subtle CRT Scanlines Overlay */}
             <div className="crt-scanlines pointer-events-none absolute inset-0 z-40 opacity-25" />
+
+            {/* Quick Retro PC Boot Screen (900ms, click to skip) */}
+            {booting && (
+              <div
+                onClick={() => setBooting(false)}
+                className="absolute inset-0 z-50 bg-[#090B16] flex flex-col items-center justify-center p-6 cursor-pointer"
+              >
+                <div className="max-w-md w-full border-2 border-[#38BDF8] bg-[#0F1326] p-5 shadow-[6px_6px_0_#000]">
+                  <div className="flex items-center gap-2.5 mb-3">
+                    <PixelPokeball className="w-5 h-5 animate-bounce" />
+                    <span className="font-pixel text-xs text-[#FFCB05]">
+                      POKÉ-BIOS v1.996
+                    </span>
+                  </div>
+                  <div className="space-y-1.5 text-xs text-[#4ADE80]">
+                    <p>&gt; CHECKING CRT DISPLAY........ OK</p>
+                    <p>&gt; CONNECTING TO KANTO-NET..... OK</p>
+                    <p className="text-[#38BDF8]">
+                      &gt; LAUNCHING POKÉTCG WIKI...
+                      <span className="inline-block ml-1 animate-cursor-blink">_</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
 
             {/* PokéOS Top Window Title Bar */}
             <div className="bg-[#1E2547] border-b-2 border-[#090B16] px-3 py-1.5 flex items-center justify-between gap-2 shrink-0 z-20">
@@ -325,15 +356,18 @@ export function RetroMonitor({
 
             {/* ONLY THIS AREA SCROLLS */}
             <main className="flex-1 min-h-0 overflow-y-auto retro-scroll p-3 sm:p-5 relative z-10">
-              {children}
+              <div key={activeTab} className="animate-window-enter">
+                {children}
+              </div>
             </main>
 
             {/* Bottom OS Taskbar / Footer */}
             <footer className="bg-[#181E3B] border-t-2 border-[#090B16] px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 shrink-0 z-20">
               <div className="flex items-center gap-2">
-                <span className="inline-block w-2 h-2 bg-[#4ADE80]" />
+                <span className="inline-block w-2 h-2 bg-[#4ADE80] animate-led-pulse" />
                 <span className="text-xs font-medium text-slate-200">
                   C:\POKETCG\{activeTab.toUpperCase()}
+                  <span className="animate-cursor-blink">_</span>
                 </span>
                 <span className="hidden sm:inline text-slate-500">|</span>
                 <span className="hidden sm:inline text-xs text-[#38BDF8]">

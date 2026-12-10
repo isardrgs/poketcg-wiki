@@ -31,14 +31,16 @@ export function CardThumbnail({
   }
 
   return (
-    <img
-      src={urls[attempt]}
-      alt={name}
-      title={name}
-      loading="lazy"
-      decoding="async"
-      onError={() => setAttempt((prev) => prev + 1)}
-      className={className}
-    />
+    <div className="card-holo-wrap rounded-sm">
+      <img
+        src={urls[attempt]}
+        alt={name}
+        title={name}
+        loading="lazy"
+        decoding="async"
+        onError={() => setAttempt((prev) => prev + 1)}
+        className={className}
+      />
+    </div>
   );
 }
