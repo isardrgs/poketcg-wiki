@@ -1,63 +1,76 @@
-# 🃏 PokéTCG Wiki
+<div align="center">
 
-Uma aplicação web interativa, moderna e totalmente responsiva dedicada ao universo de Pokémon Trading Card Game (TCG). O projeto une lógica de programação, consumo de APIs e um design premium focado na experiência do usuário (UI/UX).
+<img src="public/images/logo.svg" alt="PokéTCG Wiki" width="280" />
 
-Clique nesse link para acessar o site: https://isardrgs.github.io/poketcg-wiki/
----
+### `C:\POKETCG\POKEOS_V1.996`
 
-## 📖 O que você encontra por aqui?
+Uma enciclopédia interativa de Pokémon TCG projetada como um computador retrô dos anos 90.
 
-O site foi criado para ser um guia rápido e divertido para fãs de Pokémon. Nele, os usuários podem:
-- **Pesquisar Cartas:** Buscar qualquer carta ou Pokémon rapidamente usando a barra de pesquisa conectada ao banco de dados oficial.
-- **Explorar Cartas Famosas:** Navegar por uma seção dedicada às cartas mais icônicas, raras e marcantes da franquia.
-- **Jogar o PokéQuiz:** Testar os conhecimentos sobre o universo Pokémon em um jogo de perguntas e respostas divertido e dinâmico.
+[![Acessar PokéTCG Wiki](https://img.shields.io/badge/ACESSAR_ONLINE-POKEOS_1996-FFCB05?style=for-the-badge&labelColor=13172B)](https://isardrgs.github.io/poketcg-wiki/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-090B16?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3B4CCA?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38BDF8?style=for-the-badge&logo=tailwindcss&logoColor=090B16)](https://tailwindcss.com/)
 
----
+**[Abrir no navegador: isardrgs.github.io/poketcg-wiki](https://isardrgs.github.io/poketcg-wiki/)**
 
-## 🚀 Funcionalidades Principais
-
-- **🔍 Busca Global Inteligente:** Sistema de pesquisa integrado em todas as páginas utilizando o SDK da TCGdex. Permite buscar tanto pelo nome do Pokémon quanto pelo nome específico da carta, com tratamento de erros de caixa (case-insensitive) e carregamento otimizado.
-- **✨ Cabeçalho Dinâmico (Glassmorphism):** Menu fixo (`position: sticky`) que inicia totalmente transparente e ganha um fundo escuro com desfoque elegante (`backdrop-filter: blur`) de forma suave assim que o usuário rola a página.
-- **📱 Responsividade Mobile Premium:** Layout completamente adaptado para celulares. A grade de exibição de cartas e edições se ajusta automaticamente de 5 colunas no desktop para **2 colunas no mobile**. Configuração de viewport travada para impedir zoom-out acidental, mantendo a consistência do design.
-- **🎮 PokéQuiz Interativo:** Um jogo de perguntas e respostas integrado nativamente.
-  - **Embaralhamento Inteligente:** Utiliza o algoritmo clássico *Fisher-Yates* para misturar tanto as perguntas quanto as alternativas a cada nova rodada.
-  - **Fator Replay:** Sorteia um subconjunto de 5 perguntas de um banco maior a cada partida.
-  - **Alta Performance:** Transições rápidas e dinâmicas (600ms) entre as perguntas após a validação visual da resposta (verde para correto, vermelho para incorreto).
-- **⌨️ Animação Retro Pixel:** Tela inicial estilizada com efeito de digitação *typewriter* multilinhas dinâmico usando CSS Keyframes puro sincronizado com a fonte temática `Press Start 2P`.
+</div>
 
 ---
-
-## 🛠️ Tecnologias Utilizadas
-
-O projeto foi construído utilizando as melhores práticas de desenvolvimento front-end nativo, sem frameworks pesados, garantindo leveza e velocidade:
-
-- **HTML5:** Estruturação semântica de todas as páginas.
-- **CSS3 Avançado:**
-  - **CSS Grid & Flexbox:** Para o alinhamento preciso das cartas em grids adaptáveis de 5 e 2 colunas.
-  - **Media Queries:** Para garantir uma experiência impecável em qualquer tamanho de tela (Mobile First).
-  - **Animações Customizadas:** Controle de quadros e larguras baseadas na unidade `ch` para o efeito de digitação.
-- **JavaScript (ES6+):**
-  - Manipulação assíncrona do DOM.
-  - Consumo de API via `Async/Await`.
-  - Implementação de algoritmos de ordenação e aleatoriedade (Fisher-Yates Shuffle).
-  - Delegação de eventos para otimização de performance.
-- **TCGdex SDK:** API oficial utilizada para buscar o catálogo completo de cartas Pokémon em português.
-- **Font Awesome:** Ícones vetoriais modernos para a barra de pesquisa e navegação.
-- **Google Fonts:** Utilização das fontes `Space Grotesk` (moderna/leitura) e `Press Start 2P` (estilo pixel art retro).
-
----
-
-## 📦 Estrutura do Projeto
-
-A arquitetura de arquivos foi planejada para manter uma separação clara de responsabilidades:
 
 ```text
-├── 📁 cartas/          # Página e estilos da seção de cartas famosas
-├── 📁 edition/         # Páginas, listagens e estilos das edições/coleções
-├── 📁 images/          # Assets estáticos (Logo SVG, ícones)
-├── 📁 quiz/            # Estrutura isolada do jogo PokéQuiz (HTML, CSS, JS)
-├── 📄 busca.html       # Tela de resultados da pesquisa global
-├── 📄 busca.js         # Lógica de integração e filtros com a TCGdex API
-├── 📄 global.js        # O "cérebro" do site (escuta o scroll do header e o input de busca)
-├── 📄 index.html       # Página de entrada (Hero Section com animação pixel)
-└── 📄 style.css        # Estilos globais, reset e variáveis de cores do projeto
+> BOOTING POKÉ-CRT 96... OK
+> LOADING KANTO-NET DATABASE (TCGDEX)... OK
+> MOUNTING PIXEL INTERFACE & 8-BIT AUDIO... READY
+```
+
+## O Conceito
+
+O **PokéTCG Wiki** transforma a navegação por cartas de Pokémon em uma experiência nostálgica dentro de um monitor CRT clássico. Toda a moldura do hardware, os ícones pixelados e as janelas do sistema foram construídos diretamente em código e SVG, inspirados na paleta dos jogos clássicos de Pokémon.
+
+---
+
+## Capturas de Tela
+
+### `BEM-VINDO.EXE` — Tela Inicial
+Atalhos rápidos para os programas do sistema, busca instantânea e visual de desktop retrô dentro da moldura CRT.
+
+![Tela Inicial do PokéOS](docs/screenshots/home.jpg)
+
+### `CARTAS.EXE` — Cartas em Destaque
+Seleção curada de cartas icônicas com filtros por raridade (`Populares`, `Clássicas`, `Alt Arts` e `Secretas & VMAX`). Clicar em qualquer carta abre a ficha completa na `POKÉDEX.EXE`.
+
+![Cartas em Destaque](docs/screenshots/cartas.jpg)
+
+### `EDICOES.DIR` — Diretório de Edições
+Catálogo completo das expansões lançadas — das mais recentes às clássicas — com filtro instantâneo e navegação fluida sem recarregar a página.
+
+![Diretório de Edições](docs/screenshots/edicoes.jpg)
+
+---
+
+## Programas do Sistema
+
+| Módulo | Descrição |
+| :--- | :--- |
+| **`BEM-VINDO.EXE`** | Tela inicial com atalhos do sistema e chips de busca rápida (`Pikachu`, `Charizard`, `Umbreon`, `Gengar`, `Mewtwo`, `Lugia`). |
+| **`CARTAS.EXE`** | Galeria em destaque dividida em `Populares`, `Clássicas`, `Alt Arts` e `Secretas & VMAX`. |
+| **`EDICOES.DIR`** | Todas as coleções em ordem cronológica reversa, com barra fixa de retorno e filtro interno de cartas. |
+| **`POKÉDEX.EXE`** | Inspetor de carta em alta resolução com HP, tipo, raridade, edição, ilustrador, habilidades e ataques. |
+| **`POKEQUIZ.BAT`** | Quiz com perguntas aleatórias sobre o universo Pokémon, barra de EXP e feedback sonoro 8-bit. |
+
+---
+
+## Recursos do Hardware & PokéOS
+
+- **Gabinete personalizável (`COR PC`):** alterne o monitor entre **DMG-01 (Game Boy)**, **Pokédex (Vermelho)** e **Gengar (Roxo)**.
+- **Bilíngue (`PT-BR` / `EN`):** tradução completa da interface e do quiz, além de tradução automática para português de habilidades e ataques que existem apenas em inglês na API.
+- **Áudio 8-bit nativo (`SFX`):** efeitos sonoros sintetizados via Web Audio API diretamente no navegador, sem arquivos externos.
+- **Performance:** índice de cartas em cache na memória, miniaturas leves nos grids e carregamento progressivo.
+
+---
+
+<div align="center">
+
+Desenvolvido por **[isardrgs](https://github.com/isardrgs)** — Dados fornecidos por **[TCGdex](https://tcgdex.dev/)**
+
+</div>
