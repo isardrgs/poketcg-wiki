@@ -91,7 +91,7 @@ export function HomeView({ lang, onNavigate, onQuickSearch }: HomeViewProps) {
                 <PixelCards className="w-6 h-6" />
               </div>
               <span className="font-pixel text-[8px] px-2 py-0.5 bg-[#0F1326] text-[#FFCB05] border border-[#090B16]">
-                COFRE.EXE
+                CARTAS.EXE
               </span>
             </div>
             <h3 className="font-pixel text-xs text-white group-hover:text-[#FFCB05]">

@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { AppLang, UI_TEXT } from "@/lib/i18n";
 import {
+  FeaturedCategory,
   getCachedVaultCards,
   TcgCardSummary,
   VaultCardItem,
@@ -14,13 +15,14 @@ interface CardsVaultViewProps {
   onSelectCard: (card: TcgCardSummary) => void;
 }
 
-type EraFilter = "all" | "wotc" | "swsh" | "sm";
+type CategoryFilter = "populares" | FeaturedCategory;
 
 export function CardsVaultView({ lang, onSelectCard }: CardsVaultViewProps) {
   const [cards, setCards] = useState<VaultCardItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [eraFilter, setEraFilter] = useState<EraFilter>("all");
+  const [categoryFilter, setCategoryFilter] =
+    useState<CategoryFilter>("populares");
   const [retryTick, setRetryTick] = useState(0);
 
   const t = UI_TEXT[lang].vault;
@@ -51,23 +53,23 @@ export function CardsVaultView({ lang, onSelectCard }: CardsVaultViewProps) {
 
   const counts = useMemo(() => {
     return {
-      all: cards.length,
-      wotc: cards.filter((c) => c.era === "wotc").length,
-      swsh: cards.filter((c) => c.era === "swsh").length,
-      sm: cards.filter((c) => c.era === "sm").length,
+      populares: cards.length,
+      classicas: cards.filter((c) => c.category === "classicas").length,
+      "alt-art": cards.filter((c) => c.category === "alt-art").length,
+      secretas: cards.filter((c) => c.category === "secretas").length,
     };
   }, [cards]);
 
   const filteredCards = useMemo(() => {
-    if (eraFilter === "all") return cards;
-    return cards.filter((c) => c.era === eraFilter);
-  }, [cards, eraFilter]);
+    if (categoryFilter === "populares") return cards;
+    return cards.filter((c) => c.category === categoryFilter);
+  }, [cards, categoryFilter]);
 
-  const filters: { id: EraFilter; label: string; count: number }[] = [
-    { id: "all", label: t.allVault, count: counts.all },
-    { id: "wotc", label: t.wotc, count: counts.wotc },
-    { id: "swsh", label: t.swsh, count: counts.swsh },
-    { id: "sm", label: t.sm, count: counts.sm },
+  const filters: { id: CategoryFilter; label: string; count: number }[] = [
+    { id: "populares", label: t.popular, count: counts.populares },
+    { id: "classicas", label: t.classics, count: counts.classicas },
+    { id: "alt-art", label: t.altArts, count: counts["alt-art"] },
+    { id: "secretas", label: t.secrets, count: counts.secretas },
   ];
 
   return (
@@ -75,7 +77,7 @@ export function CardsVaultView({ lang, onSelectCard }: CardsVaultViewProps) {
       <div className="pixel-box bg-[#1B213D] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div>
           <h1 className="font-pixel text-xs sm:text-sm text-[#FFCB05]">
-            {t.title(loading ? "20" : counts.all)}
+            {t.title(loading ? "20" : counts.populares)}
           </h1>
           <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
             {t.subtitlePrefix}{" "}
@@ -93,12 +95,12 @@ export function CardsVaultView({ lang, onSelectCard }: CardsVaultViewProps) {
               {t.filterLabel}
             </span>
             {filters.map((f) => {
-              const active = eraFilter === f.id;
+              const active = categoryFilter === f.id;
               return (
                 <button
                   key={f.id}
                   type="button"
-                  onClick={() => setEraFilter(f.id)}
+                  onClick={() => setCategoryFilter(f.id)}
                   className={`pixel-btn flex items-center justify-between gap-2 text-left px-2.5 py-2 text-xs font-semibold cursor-pointer ${
                     active
                       ? "bg-[#FFCB05] text-[#090B16]"
@@ -125,7 +127,7 @@ export function CardsVaultView({ lang, onSelectCard }: CardsVaultViewProps) {
               {t.inVault}
             </span>
             <span className="font-pixel text-xs text-[#4ADE80]">
-              {loading ? "..." : `${filteredCards.length}/${counts.all}`}
+              {loading ? "..." : `${filteredCards.length}/${counts.populares}`}
             </span>
           </div>
         </aside>

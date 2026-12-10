@@ -10,7 +10,7 @@ export const UI_TEXT = {
   pt: {
     nav: {
       home: "Início",
-      vault: "Cofre",
+      vault: "Cartas",
       editions: "Edições",
       quiz: "PokéQuiz",
     },
@@ -37,9 +37,9 @@ export const UI_TEXT = {
       quickSearch: "BUSCA RÁPIDA:",
       programsTitle: "> PROGRAMAS DO SISTEMA",
       programsCount: "3 aplicativos disponíveis",
-      vaultTitle: "Cofre de Cartas",
+      vaultTitle: "Cartas Populares",
       vaultDesc:
-        "Explore 20 cartas icônicas e raras desde o Base Set até Alt Arts modernas.",
+        "Explore cartas raras, clássicas, Alt Arts e secretas em destaque no Pokémon TCG.",
       editionsTitle: "Todas as Edições",
       editionsDesc:
         "Navegue por todas as coleções lançadas e veja cada carta de cada expansão.",
@@ -49,19 +49,19 @@ export const UI_TEXT = {
     },
     vault: {
       title: (count: string | number) =>
-        `COFRE DE CARTAS ICÔNICAS (${count} DESTAQUES)`,
+        `CARTAS EM DESTAQUE (${count})`,
       subtitlePrefix:
-        "Curadoria especial das cartas mais famosas e raras. Para buscar qualquer outra carta do catálogo completo, use a",
+        "Seleção com cartas populares, clássicas e mais raras. Para procurar qualquer outra carta do catálogo completo, use a",
       searchBarWord: "barra de busca",
       subtitleMid: "acima ou a aba",
       editionsWord: "Edições",
-      filterLabel: "FILTRAR SELEÇÃO POR ERA",
-      allVault: "Todas do Cofre",
-      wotc: "Clássicas (WOTC)",
-      swsh: "Sword & Shield",
-      sm: "Sun & Moon",
-      inVault: "NO COFRE",
-      error: "Erro ao carregar o cofre de cartas valiosas.",
+      filterLabel: "CATEGORIAS",
+      popular: "Populares",
+      classics: "Clássicas",
+      altArts: "Alt Arts",
+      secrets: "Secretas & VMAX",
+      inVault: "EXIBINDO",
+      error: "Erro ao carregar as cartas em destaque.",
       retry: "TENTAR NOVAMENTE",
     },
     search: {
@@ -209,7 +209,7 @@ export const UI_TEXT = {
   en: {
     nav: {
       home: "Home",
-      vault: "Vault",
+      vault: "Cards",
       editions: "Sets",
       quiz: "PokéQuiz",
     },
@@ -236,9 +236,9 @@ export const UI_TEXT = {
       quickSearch: "QUICK SEARCH:",
       programsTitle: "> SYSTEM PROGRAMS",
       programsCount: "3 apps available",
-      vaultTitle: "Iconic Card Vault",
+      vaultTitle: "Popular Cards",
       vaultDesc:
-        "Explore 20 iconic and rare cards from Base Set classics to modern Alt Arts.",
+        "Explore featured rare, classic, Alt Art, and secret cards from Pokémon TCG.",
       editionsTitle: "All Card Sets",
       editionsDesc:
         "Browse every expansion released and explore every card in each set.",
@@ -247,20 +247,19 @@ export const UI_TEXT = {
         "Answer 5 random questions about the Pokémon universe and prove your rank!",
     },
     vault: {
-      title: (count: string | number) =>
-        `ICONIC CARD VAULT (${count} HIGHLIGHTS)`,
+      title: (count: string | number) => `FEATURED CARDS (${count})`,
       subtitlePrefix:
-        "A curated selection of 20 famous and rare cards. To search any other card from the full catalog, use the",
+        "A curated highlight of popular, classic, and rare cards. To search any other card from the full catalog, use the",
       searchBarWord: "search bar",
       subtitleMid: "above or the",
       editionsWord: "Sets",
-      filterLabel: "FILTER VAULT BY ERA",
-      allVault: "All in Vault",
-      wotc: "Classic (WOTC)",
-      swsh: "Sword & Shield",
-      sm: "Sun & Moon",
-      inVault: "IN VAULT",
-      error: "Failed to load the iconic card vault.",
+      filterLabel: "CATEGORIES",
+      popular: "Popular",
+      classics: "Classics",
+      altArts: "Alt Arts",
+      secrets: "Secret & VMAX",
+      inVault: "SHOWING",
+      error: "Failed to load featured cards.",
       retry: "TRY AGAIN",
     },
     search: {

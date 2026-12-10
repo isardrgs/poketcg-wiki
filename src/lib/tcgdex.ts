@@ -58,36 +58,38 @@ export interface TcgSetDetail extends TcgSetSummary {
 export const tcgdexPt = new TCGdex("pt");
 export const tcgdexEn = new TCGdex("en");
 
+export type FeaturedCategory = "classicas" | "alt-art" | "secretas";
+
 export interface VaultCardEntry {
   id: string;
-  era: "wotc" | "swsh" | "sm";
+  category: FeaturedCategory;
 }
 
 export interface VaultCardItem extends TcgCardSummary {
-  era: "wotc" | "swsh" | "sm";
+  category: FeaturedCategory;
 }
 
 export const VAULT_CARDS: VaultCardEntry[] = [
-  { id: "base1-4", era: "wotc" },
-  { id: "base1-2", era: "wotc" },
-  { id: "base1-15", era: "wotc" },
-  { id: "base1-10", era: "wotc" },
-  { id: "base1-6", era: "wotc" },
-  { id: "neo1-9", era: "wotc" },
-  { id: "neo1-1", era: "wotc" },
-  { id: "neo1-17", era: "wotc" },
-  { id: "swsh7-215", era: "swsh" },
-  { id: "swsh7-218", era: "swsh" },
-  { id: "swsh11-186", era: "swsh" },
-  { id: "swsh12-186", era: "swsh" },
-  { id: "swsh8-271", era: "swsh" },
-  { id: "swsh10-172", era: "swsh" },
-  { id: "swsh9-166", era: "swsh" },
-  { id: "swsh6-201", era: "swsh" },
-  { id: "swsh4-188", era: "swsh" },
-  { id: "swsh3-20", era: "swsh" },
-  { id: "sm9-170", era: "sm" },
-  { id: "sm3-150", era: "sm" },
+  { id: "base1-4", category: "classicas" },
+  { id: "base1-2", category: "classicas" },
+  { id: "base1-15", category: "classicas" },
+  { id: "base1-10", category: "classicas" },
+  { id: "base1-6", category: "classicas" },
+  { id: "neo1-9", category: "classicas" },
+  { id: "neo1-1", category: "classicas" },
+  { id: "neo1-17", category: "classicas" },
+  { id: "swsh7-215", category: "alt-art" },
+  { id: "swsh7-218", category: "alt-art" },
+  { id: "swsh11-186", category: "alt-art" },
+  { id: "swsh12-186", category: "alt-art" },
+  { id: "swsh8-271", category: "alt-art" },
+  { id: "swsh10-172", category: "alt-art" },
+  { id: "swsh9-166", category: "alt-art" },
+  { id: "swsh6-201", category: "alt-art" },
+  { id: "sm9-170", category: "alt-art" },
+  { id: "swsh4-188", category: "secretas" },
+  { id: "swsh3-20", category: "secretas" },
+  { id: "sm3-150", category: "secretas" },
 ];
 
 export function getCardImageUrl(
@@ -312,7 +314,7 @@ export function getCachedVaultCards(): Promise<VaultCardItem[]> {
       VAULT_CARDS.map(async (entry) => {
         const data = (await tcgdexEn.card.get(entry.id)) as TcgCardSummary | null;
         if (data && data.image) {
-          return { ...data, era: entry.era } as VaultCardItem;
+          return { ...data, category: entry.category } as VaultCardItem;
         }
         return null;
       })
