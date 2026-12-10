@@ -46,6 +46,11 @@ Catálogo completo das expansões lançadas — das mais recentes às clássicas
 
 ![Diretório de Edições](docs/screenshots/edicoes.jpg)
 
+### `POKEQUIZ.BAT` — PokéQuiz
+Modo de perguntas e respostas com barra de progresso em estilo EXP, pontuação em tempo real e efeitos sonoros 8-bit.
+
+![PokéQuiz no PokéOS](docs/screenshots/quiz.jpg)
+
 ---
 
 ## Programas do Sistema
